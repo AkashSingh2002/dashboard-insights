@@ -33,3 +33,8 @@ build/
 .vscode/
 .env
 
+### Python ###
+__pycache__/
+*.py[cod]
+.venv/
+

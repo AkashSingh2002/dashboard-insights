@@ -1,147 +1,135 @@
-# AI-Powered Dashboard Insights
+# Dashboard Insights Application
 
-A simple Java Spring Boot application that reads dashboard data from a CSV file,
-compares Current and Previous records, and creates business insights. Spring AI
-is used for optional AI wording. A rule-based analysis remains the reliable
-fallback.
+A Java Spring Boot and Python application that analyses dashboard metrics,
+compares Current and Previous reporting periods, and produces clear business
+insights for different dashboard filters.
 
-## What the application does
+This submission includes:
 
-- Reads `src/main/resources/dashboard_data.csv`.
-- Matches records using Season, Cell, Country, and Supplier.
-- Finds exactly one Current record and one Previous record.
-- Compares:
-  - Total Production
-  - Total Revenue
-  - Defect Rate
-  - Production Efficiency
-  - Supplier Performance
-- Produces a separate insight for each metric.
-- Supports one filter combination or a batch of combinations.
-- Handles a missing metric by reporting that comparison is unavailable.
+- A Java Spring Boot API using Spring AI
+- A simple Python Streamlit dashboard for visual analysis
+- A CSV dataset containing six filter combinations
+- A sample batch response for three filter combinations
 
-## Project structure
+## Assignment Coverage
+
+The application supports the following dashboard filters:
+
+- Season: Summer or Winter
+- Cell: Cell A or Cell B
+- Country: India or USA
+- Supplier: Supplier 1 or Supplier 2
+
+For each filter combination, the application:
+
+1. Finds the matching Current record.
+2. Finds the matching Previous record.
+3. Compares the five required metrics.
+4. Produces improvement, concern, stable, or unavailable insights.
+5. Keeps the filter values associated with the generated result.
+
+The compared metrics are:
+
+- Total Production
+- Total Revenue
+- Defect Rate
+- Production Efficiency
+- Supplier Performance
+
+## Project Structure
 
 ```text
-src/main/java/com/example/dashboardinsights/
-├── DashboardInsightsApplication.java # Starts Spring Boot
-├── DashboardData.java               # One CSV row
-├── DashboardFilter.java             # Four dashboard filters
-├── DashboardDataLoader.java         # Reads and validates the CSV
-├── InsightService.java              # Matches records and performs analysis
-├── AiInsightGenerator.java          # Optional Spring AI integration
-├── InsightController.java           # REST endpoints
-└── InsightResponse.java             # API response
-
-src/main/resources/
-├── application.properties
-└── dashboard_data.csv
-
-dashboard.py                       # Simple Python dashboard
-requirements.txt                   # Python dashboard dependencies
+dashboard-insights/
+├── src/main/java/com/example/dashboardinsights/
+│   ├── DashboardInsightsApplication.java
+│   ├── DashboardData.java
+│   ├── DashboardFilter.java
+│   ├── DashboardDataLoader.java
+│   ├── InsightService.java
+│   ├── AiInsightGenerator.java
+│   ├── InsightController.java
+│   └── InsightResponse.java
+├── src/main/resources/
+│   ├── application.properties
+│   └── dashboard_data.csv
+├── dashboard.py
+├── requirements.txt
+├── generated-insights.json
+├── pom.xml
+└── README.md
 ```
 
-The project intentionally keeps only the dependencies required for dashboard
-insights. This makes the solution easy to understand and explain.
+## Technologies Used
+
+### Java API
+
+- Java 17
+- Spring Boot 3.4
+- Spring Web
+- Spring AI with the OpenAI starter
+- Maven
+
+### Python Dashboard
+
+- Python 3.12
+- pandas
+- Streamlit
+
+The Java API and Python dashboard read the same CSV file. The Python dashboard
+does not require the Java API to be running.
 
 ## Requirements
 
 - Java 17
-- Maven (the included `mvnw.cmd` wrapper can be used)
-- Python 3.12 for the optional dashboard
-- Internet access for Maven dependencies
-- An OpenAI API key only if AI generation is enabled
+- Maven, or the included Maven wrapper
+- Python 3.12 or a compatible Python version
+- Internet access for dependency installation
+- An OpenAI API key only when Spring AI is enabled
 
-## Run the application
+## Running the Java API
 
-From the project folder:
+Open a terminal in the project folder.
+
+### Windows
 
 ```powershell
-$env:JAVA_HOME="C:\Path\To\jdk-17"
 .\mvnw.cmd spring-boot:run
 ```
 
-The application starts at `http://localhost:8080`.
+### macOS or Linux
 
-## Run the Python dashboard
-
-The Python dashboard is a separate, simple visual interface for the same CSV
-dataset. It is useful for a Junior Data Analyst demonstration and does not
-require the Java API to be running.
-
-Install the Python dependencies:
-
-```powershell
-python -m pip install -r requirements.txt
+```bash
+./mvnw spring-boot:run
 ```
 
-If `python` is not recognized in PowerShell, use the installed Python path:
+The API starts at:
 
-```powershell
-& "C:\Users\Akash\AppData\Local\Programs\Python\Python312\python.exe" -m pip install -r requirements.txt
+```text
+http://localhost:8080
 ```
 
-Start the dashboard:
+## Java API Endpoints
 
-```powershell
-python -m streamlit run dashboard.py
-```
-
-Or with the direct Python path:
-
-```powershell
-& "C:\Users\Akash\AppData\Local\Programs\Python\Python312\python.exe" -m streamlit run dashboard.py
-```
-
-Open `http://localhost:8501` in a browser. Use the sidebar to select Season,
-Cell, Country, and Supplier. The dashboard shows:
-
-- Current values for all five metrics
-- Changes from the Previous period
-- Simple business insights
-- A Current vs Previous comparison table
-
-The Python dashboard uses the same `dashboard_data.csv` file as the Java API.
-Missing values are shown as `Missing`, and the insight explains that the
-comparison is unavailable.
-
-## Junior Data Analyst profile
-
-This Python dashboard demonstrates skills that are relevant to a Junior Data
-Analyst role:
-
-- Reading and cleaning CSV data with pandas
-- Selecting filters and comparing periods
-- Calculating change and percentage change
-- Creating metrics, charts, and a comparison table
-- Writing simple business insights from the results
-- Handling missing values without inventing a result
-
-The Java application demonstrates the Spring Boot and Spring AI requirements.
-The Python dashboard is the visual reporting part of the project.
-
-## API endpoints
-
-### Generate one insight
+### Generate Insights for One Filter Combination
 
 ```text
 GET /api/insights?season=Summer&cell=Cell%20A&country=India&supplier=Supplier%201
 ```
 
-Example PowerShell:
+Example:
 
 ```powershell
 curl.exe "http://localhost:8080/api/insights?season=Summer&cell=Cell%20A&country=India&supplier=Supplier%201"
 ```
 
-### Generate a batch
+### Generate Insights for Multiple Filter Combinations
 
 ```text
 POST /api/insights/batch
 Content-Type: application/json
 ```
 
-Request body:
+Example request body:
 
 ```json
 [
@@ -166,13 +154,51 @@ Request body:
 ]
 ```
 
-The actual batch response generated from the provided dataset is saved in
-`generated-insights.json`.
+The sample batch output is included in `generated-insights.json`.
 
-## Spring AI configuration
+## Running the Python Dashboard
 
-AI generation is disabled by default so the project can run without an API key.
-The rule-based analysis is always available.
+Create a virtual environment and install dependencies:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+On macOS or Linux:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Start the dashboard:
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Open:
+
+```text
+http://localhost:8501
+```
+
+The dashboard provides:
+
+- Season, Cell, Country, and Supplier filters
+- Current metric values
+- Change from the Previous period
+- Business insights
+- A Current vs Previous comparison table
+- A chart for one selected metric
+
+## Spring AI Configuration
+
+Spring AI is disabled by default so the application can run without an API key.
+The rule-based analysis remains available and is used as the reliable fallback.
 
 To enable Spring AI:
 
@@ -182,36 +208,69 @@ $env:AI_INSIGHTS_ENABLED="true"
 .\mvnw.cmd spring-boot:run
 ```
 
-The optional model can be changed with `OPENAI_MODEL`.
+The model can be changed with:
 
-If Spring AI is unavailable or its response is not supported by the known
-dashboard metrics, the application uses rule-based insights and returns a
-warning. This prevents a failed external call from breaking the dashboard.
+```powershell
+$env:OPENAI_MODEL="gpt-4o-mini"
+```
 
-## Analysis approach
+If Spring AI is unavailable or returns unsupported output, the application
+returns the rule-based insights and a warning instead of failing.
 
-For production, revenue, efficiency, and supplier performance, an increase is
-treated as an improvement. For defect rate, a decrease is treated as an
-improvement.
+## Analysis Approach
+
+The application calculates changes from the Previous period to the Current
+period.
 
 - Production and revenue use percentage change.
 - Defect rate, efficiency, and supplier performance use point change.
-- A missing current or previous value produces an unavailable comparison.
-- The CSV parser rejects invalid numeric values and invalid reporting periods.
-- Each filter combination must have exactly one Current and one Previous row.
+- Higher production, revenue, efficiency, and supplier performance are
+  treated as improvements.
+- A lower defect rate is treated as an improvement.
+- A missing value produces an unavailable comparison.
+- A zero Previous value prevents an invalid percentage calculation.
 
-This is deliberately simple and explainable. It is not a complex forecasting
-model; it focuses on clear historical comparison.
+The data loader validates:
 
-## Interview explanation
+- The expected number of CSV fields
+- Missing filter values
+- Current or Previous reporting period
+- Invalid or negative numeric values
 
-The application has three main parts:
+The service requires exactly one Current record and one Previous record for
+the selected filter combination.
 
-1. `DashboardDataLoader` reads the CSV and converts rows into Java objects.
-2. `InsightService` finds the exact Current and Previous records and calculates
+## Important Assumptions
+
+- The CSV is the source of dashboard data.
+- Current and Previous records are compared within the same filter
+  combination.
+- The supplied CSV is a sample dataset, not a production database.
+- The rule-based output is the source of truth.
+- Spring AI is optional and only rephrases the validated analysis.
+- This is a historical comparison, not a forecasting model.
+
+## Submission Outputs
+
+The repository contains:
+
+- Java source code for CSV processing and insight generation
+- Spring AI integration with fallback handling
+- REST endpoints for single and batch processing
+- Python dashboard source code
+- The provided sample dataset
+- A sample generated batch response
+- Execution instructions in this README
+
+## Interview Explanation
+
+The implementation has three simple stages:
+
+1. `DashboardDataLoader` reads the CSV and creates Java objects.
+2. `InsightService` finds the exact filter combination and calculates metric
    changes.
-3. `AiInsightGenerator` optionally uses Spring AI to phrase insights. The
-   rule-based output is the source of truth and is used as a fallback.
+3. `AiInsightGenerator` optionally uses Spring AI to phrase the already
+   calculated insights.
 
-The filter fields are kept in every response, so the generated insight remains
-associated with the dashboard combination that produced it.
+The filter values are included in every response, so each insight remains
+associated with the dashboard combination that generated it.
