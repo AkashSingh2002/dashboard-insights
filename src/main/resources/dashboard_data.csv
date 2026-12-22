@@ -1,0 +1,13 @@
+season,cell,country,supplier,period,total_production,total_revenue,defect_rate,production_efficiency,supplier_performance
+Summer,Cell A,India,Supplier 1,Previous,10000,800000,2.5,87,85
+Summer,Cell A,India,Supplier 1,Current,12000,850000,3.5,92,87
+Winter,Cell B,USA,Supplier 2,Previous,15000,1200000,4.0,82,80
+Winter,Cell B,USA,Supplier 2,Current,13500,1100000,3.0,85,83
+Summer,Cell B,India,Supplier 1,Previous,9000,720000,3.0,85,82
+Summer,Cell B,India,Supplier 1,Current,11000,700000,5.0,80,76
+Winter,Cell A,USA,Supplier 2,Previous,14000,1050000,3.5,84,81
+Winter,Cell A,USA,Supplier 2,Current,16000,1250000,3.0,89,86
+Summer,Cell A,USA,Supplier 2,Previous,11000,900000,2.0,90,88
+Summer,Cell A,USA,Supplier 2,Current,11500,940000,2.2,91,89
+Winter,Cell B,India,Supplier 1,Previous,8000,600000,,78,79
+Winter,Cell B,India,Supplier 1,Current,10000,750000,3.8,84,85
