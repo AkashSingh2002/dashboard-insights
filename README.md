@@ -250,7 +250,7 @@ the selected filter combination.
 - Spring AI is optional and only rephrases the validated analysis.
 - This is a historical comparison, not a forecasting model.
 
-## Submission Outputs
+## Outputs
 
 The repository contains:
 
@@ -259,4 +259,3 @@ The repository contains:
 - REST endpoints for single and batch processing
 - Python dashboard source code
 - The provided sample dataset
-- A sample generated batch response
